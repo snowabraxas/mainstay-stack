@@ -656,17 +656,21 @@ const SFX={
    2. Stack Leaderboard (cups stacked, localStorage, resets every Monday)
    ============================================================ */
 const SEED=[
-  {name:'Ana the stack master',cups:54,pts:142},{name:'Priya S.',cups:41,pts:96},{name:'Marcus T.',cups:36,pts:81},
-  {name:'Dee (barista)',cups:31,pts:70,staff:true},{name:'Jordan L.',cups:28,pts:61},{name:'Mei C.',cups:22,pts:48},
-  {name:"Mochi's mom",cups:19,pts:40},{name:'Sam (shift lead)',cups:18,pts:37,staff:true},{name:'Tin',cups:16,pts:33},
-  {name:'Hannah K.',cups:12,pts:24},{name:'Diego F.',cups:9,pts:17},{name:'Latte Larry',cups:7,pts:12},{name:'Omar A.',cups:4,pts:6}
+  {name:'Ana the stack master',cups:9,pts:24},{name:'Priya S.',cups:9,pts:21},{name:'Marcus T.',cups:8,pts:19},
+  {name:'Dee (barista)',cups:8,pts:17,staff:true},{name:'Jordan L.',cups:7,pts:15},{name:'Mei C.',cups:7,pts:13},
+  {name:"Mochi's mom",cups:6,pts:12},{name:'Sam (shift lead)',cups:6,pts:11,staff:true},{name:'Tin',cups:5,pts:9},
+  {name:'Hannah K.',cups:4,pts:8},{name:'Diego F.',cups:3,pts:6},{name:'Latte Larry',cups:2,pts:4},{name:'Omar A.',cups:1,pts:2}
 ];
+const SEED_V=2; // bump when SEED changes so cached boards pick up the new mock scores
 function mondayOf(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d;}
 function weekKey(){const d=mondayOf();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function weekRange(){const a=mondayOf(),b=new Date(a);b.setDate(a.getDate()+6);const f=d=>d.toLocaleDateString(undefined,{month:'short',day:'numeric'});return f(a)+' – '+f(b);}
 function getBoard(){
   let b=store.get('ms_board',null);
-  if(!b||b.week!==weekKey()||!Array.isArray(b.entries)||!b.entries.every(e=>typeof e.cups==='number')){b={week:weekKey(),entries:SEED.map(e=>Object.assign({},e))};store.set('ms_board',b);}
+  if(!b||b.week!==weekKey()||!Array.isArray(b.entries)||!b.entries.every(e=>typeof e.cups==='number')){b={week:weekKey(),v:SEED_V,entries:SEED.map(e=>Object.assign({},e))};store.set('ms_board',b);}
+  else if(b.v!==SEED_V){ // same week, older mock scores: swap in the new mock rows, keep real players
+    const mock=new Set(SEED.map(e=>e.name));
+    b={week:b.week,v:SEED_V,entries:SEED.map(e=>Object.assign({},e)).concat(b.entries.filter(e=>!mock.has(e.name)))};store.set('ms_board',b);}
   return b;
 }
 function sortedBoard(){return getBoard().entries.slice().sort((a,b)=>b.cups-a.cups||b.pts-a.pts);}
