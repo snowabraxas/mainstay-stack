@@ -29,7 +29,7 @@ Then open http://localhost:8765.
 2. Play with the default promo. Tap or press Space to drop. The goal card on the right counts down to the free pastry; pass notes show who you are about to overtake.
 3. Keep stacking past the roof: the sky opens up, then rain, snow, night and finally outer space.
 4. On game over, tap "Share your stack" to make a GIF share card ("I just won a free pastry from Mainstay Cafe...") and pick a destination.
-5. Back on the homepage, scroll to the red staff footer. "Demo: promos" switches the promo to the Matcha Latte or the cup plushie drop; it swings in as the 10th item.
+5. Back on the homepage, scroll to the red staff footer. "Demo: promos" switches the promo to the Matcha Latte, the cup plushie or the Valentine's Tic Tac Toe board drop; it swings in as the 10th item.
 6. "Open the admin demo" (or add `#admin` to the URL) shows the mock admin page. The red header marks it staff only.
 7. "My rewards" lists codes ready to claim, claimed ones from past weeks, and points earned.
 

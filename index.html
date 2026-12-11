@@ -479,6 +479,7 @@ body[data-screen="admin"] .saveBar{display:block}
     <div class="dropRow"><img data-asset="croissant" alt=""><div class="ph">Pastry</div><div class="info"><b>Free pastry</b><small>Default promo · 20 cups in one run · Runs whenever no drop is live</small></div><span class="pillTag" data-drop-tag="pastry">Default</span><button class="sw" data-drop-sw="pastry" role="switch" aria-label="Free pastry promo"></button></div>
     <div class="dropRow"><img data-asset="matcha" alt=""><div class="ph">Matcha</div><div class="info"><b>Matcha Latte</b><small>New product · 10th item · Nov 3 – Nov 16</small></div><span class="pillTag" data-drop-tag="matcha">Scheduled</span><button class="sw" data-drop-sw="matcha" role="switch" aria-label="Matcha Latte drop"></button></div>
     <div class="dropRow"><img data-asset="plushie" alt=""><div class="ph">Plushie</div><div class="info"><b>Mainstay cup plush keychain</b><small>Limited merch · 10th item · Nov 17 – Nov 30</small></div><span class="pillTag" data-drop-tag="plushie">Scheduled</span><button class="sw" data-drop-sw="plushie" role="switch" aria-label="Cup plushie drop"></button></div>
+    <div class="dropRow"><img data-asset="tictactoe" alt=""><div class="ph">Board</div><div class="info"><b>Mainstay Tic Tac Toe board</b><small>Valentine's merch · 10th item · Feb 2 – Feb 15</small></div><span class="pillTag" data-drop-tag="tictactoe">Scheduled</span><button class="sw" data-drop-sw="tictactoe" role="switch" aria-label="Tic Tac Toe board drop"></button></div>
     <div class="dropRow"><div class="ph" style="display:flex">Draft</div><div class="info"><b>Pumpkin cold foam</b><small>Seasonal offer · Draft · No dates yet</small></div><span class="pillTag">Draft</span><button class="sw" role="switch" aria-label="Pumpkin cold foam drop"></button></div>
     <div class="form" id="adminDropForm">
       <label>Drop name</label><input class="small" placeholder="e.g. Cinnamon bun">
@@ -740,9 +741,11 @@ function mountQRs(container){
   });
 }
 const DROPS={
-  matcha:{key:'matcha',title:'Matcha Latte',short:'Matcha Latte',sub:'New on the menu',prefix:'MS-MATCHA',label:'Free Matcha Latte',alertTitle:'New Drop Alert: Matcha Latte 🎉',alert:'Fresh on the menu. Get it for free when you land the 10th stack!'},
-  plushie:{key:'plushie',title:'Mainstay cup plush keychain',short:'Cup plushie',sub:'Limited edition merch',prefix:'MS-PLUSH',label:'Free cup plushie',alertTitle:'Limited edition Mainstay cup plush keychain 🎉',alert:'Stack your way to the 10th tier and win it on the house.'}
+  matcha:{key:'matcha',caps:true,title:'Matcha Latte',short:'Matcha Latte',sub:'New on the menu',prefix:'MS-MATCHA',label:'Free Matcha Latte',alertTitle:'New Drop Alert: Matcha Latte 🎉',alert:'Fresh on the menu. Get it for free when you land the 10th stack!'},
+  plushie:{key:'plushie',title:'Mainstay cup plush keychain',short:'Cup plushie',sub:'Limited edition merch',prefix:'MS-PLUSH',label:'Free cup plushie',alertTitle:'Limited edition Mainstay cup plush keychain 🎉',alert:'Stack your way to the 10th tier and win it on the house.'},
+  tictactoe:{key:'tictactoe',caps:true,title:'Mainstay Tic Tac Toe board',short:'Tic Tac Toe board',sub:'Valentine\'s limited merch',prefix:'MS-TTT',label:'Free Tic Tac Toe board',alertTitle:'Valentine\'s Drop: Mainstay Tic Tac Toe board 💘',alert:'Hearts vs. crosses, made for two. Land it on your 10th stack and it\'s yours.'}
 };
+function dropName(d){return d.caps?d.short:d.short.toLowerCase();}
 const PASTRY_PROMO={key:'pastry',title:'Free pastry',sub:'Stack 20 cups in one run',alert:'Stack 20 cups in one run and your next pastry is on the house.'};
 /* One promo at a time: the free pastry (default) or a single drop. Never both. */
 function activePromo(){const k=store.get('ms_drop','pastry');return DROPS[k]?k:'pastry';}
@@ -757,7 +760,7 @@ function usedCodes(){const u=store.get('ms_used',[]);return Array.isArray(u)?u:[
 const FILES={
   cup:['cut/cup.png','cup.png'],golden:['cut/golden.png','golden.png'],tumbler:['cut/tumbler.png','tumbler.png'],coldbrew:['cut/coldbrew.png','coldbrew.png'],
   croissant:['cut/croissant.png','croissant.jpeg','croissant.png','croissant.jpg'],bun:['cut/bun.png','bun.jpeg','bun.png','bun.jpg'],toast:['cut/toast.png','toast.jpeg','toast.png','toast.jpg'],
-  cafe:['cafe light.png','cafe.png','cafe.jpg'],logo:['logo.png'],matcha:['cut/matcha.png','matcha.png','matcha.jpg','matcha.jpeg'],plushie:['cut/plushie.png','plushie.png','plushie.jpg','plushie.jpeg']
+  cafe:['cafe light.png','cafe.png','cafe.jpg'],logo:['logo.png'],matcha:['cut/matcha.png','matcha.png','matcha.jpg','matcha.jpeg'],plushie:['cut/plushie.png','plushie.png','plushie.jpg','plushie.jpeg'],tictactoe:['cut/tictactoe.png']
 };
 const KEYED=['cup','golden','tumbler','coldbrew','croissant','bun','toast','matcha','plushie']; // sprites that get their background removed when no cut file exists
 const SPR={};
@@ -832,7 +835,7 @@ function drawCrate(ctx,key,cx,by,size,hang,t){
   const gl=ctx.createLinearGradient(x,y,x,y+size);gl.addColorStop(0,'#FFFBE8');gl.addColorStop(1,'#FFF0A6');ctx.fillStyle=gl;rr(ctx,x,y,size,size,r);ctx.fill();
   const s=SPR[key],pad=size*0.1;
   if(s&&s.ok){const sc=Math.min((size-pad*2)/s.w,(size-pad*2)/s.h),dw=s.w*sc,dh=s.h*sc;ctx.drawImage(s.src,x+(size-dw)/2,y+(size-dh)/2+pad*0.3,dw,dh);}
-  else{ctx.fillStyle=key==='matcha'?'#7FA86B':COL.navy;rr(ctx,x+pad,y+pad,size-pad*2,size-pad*2,r*0.6);ctx.fill();}
+  else{ctx.fillStyle=key==='matcha'?'#7FA86B':key==='tictactoe'?'#1F5FE0':COL.navy;rr(ctx,x+pad,y+pad,size-pad*2,size-pad*2,r*0.6);ctx.fill();}
   ctx.lineWidth=3;ctx.strokeStyle=COL.brass;rr(ctx,x+1.5,y+1.5,size-3,size-3,r);ctx.stroke();
   ctx.fillStyle=COL.sapphire;rr(ctx,x+6,y+6,38,17,6);ctx.fill();
   ctx.fillStyle='#fff';ctx.font='800 9.5px "Plus Jakarta Sans",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('DROP',x+25,y+15);
@@ -965,7 +968,7 @@ function renderHomeDrop(){
   if(s&&s.ok&&s.url){im.src=s.url;im.style.display='';}else im.style.display='none';
   $('homeDropTitle').textContent=d?d.alertTitle:'This week\'s promo';$('homeDropTitle').classList.toggle('drop',!!d);
   $('homeDropText').textContent=d?d.alert:PASTRY_PROMO.alert;
-  $('howPromo').innerHTML='<span class="n">2</span>'+(d?'Land the '+escapeHtml(d.key==='matcha'?d.short:d.short.toLowerCase())+' on your 10th stack to win it for free.':'Stack 20 cups in one run to win a free pastry.');
+  $('howPromo').innerHTML='<span class="n">2</span>'+(d?'Land the '+escapeHtml(dropName(d))+' on your 10th stack to win it for free.':'Stack 20 cups in one run to win a free pastry.');
   el.classList.add('show');
 }
 function goHome(){
@@ -989,7 +992,7 @@ function openRewards(){
 }
 function renderDropOpts(){
   const cur=activePromo();
-  const opts=[{key:'pastry',title:'Free pastry',sub:'Default promo · 20 cups in one run',img:'croissant'},DROPS.matcha,DROPS.plushie];
+  const opts=[{key:'pastry',title:'Free pastry',sub:'Default promo · 20 cups in one run',img:'croissant'},DROPS.matcha,DROPS.plushie,DROPS.tictactoe];
   $('dropOpts').innerHTML=opts.map(o=>{
     const s=SPR[o.img||o.key];const img=s&&s.ok&&s.url?`<img src="${s.url}" alt="">`:`<div class="ph" style="display:flex">${escapeHtml(o.short||o.title)}</div>`;
     return `<button class="dropOpt ${cur===o.key?'on':''}" data-key="${o.key}">${img}<div><b>${escapeHtml(o.title)}</b><small>${escapeHtml(o.sub)}</small></div><span class="chk"></span></button>`;
@@ -1086,7 +1089,7 @@ function nextAbove(){return getBoard().entries.filter(e=>e.name!==session.name&&
 /* Goal card (mid-right): the drop, else the pastry, else the next player to pass. One promo at a time. */
 function updateChase(){
   let n,txt,ico;const d=G.drop;
-  if(d&&G.dropState==='pending'&&G.cups<10){n=10-G.cups;txt='to the '+d.short.toLowerCase()+' drop';ico=SPR[d.key]&&SPR[d.key].url?'<img src="'+SPR[d.key].url+'" alt="">':'<span>🎁</span>';}
+  if(d&&G.dropState==='pending'&&G.cups<10){n=10-G.cups;txt='to the '+dropName(d)+' drop';ico=SPR[d.key]&&SPR[d.key].url?'<img src="'+SPR[d.key].url+'" alt="">':'<span>🎁</span>';}
   else if(G.pastryOn&&G.cups<20){n=20-G.cups;txt='to a free pastry';ico=SPR.croissant&&SPR.croissant.url?'<img src="'+SPR.croissant.url+'" alt="">':'<span>🥐</span>';}
   else{const o=nextAbove();
     if(o){n=o.cups-G.cups+1;txt='to pass '+o.name.split(' ')[0];ico='<img src="'+avatarSVG(o.name)+'" alt="">';}

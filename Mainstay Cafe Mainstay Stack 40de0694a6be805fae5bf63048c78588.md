@@ -8,7 +8,7 @@
     - Every order comes with a 6-character code good for one play.
     - Stacking 20 cups in one run earns a free pastry.
     - The tallest stack of the week wins a free coffee.
-- **New Drops.** Mainstay uses the game to launch new products, limited-time offers and merch. While a drop is running, it swings in as the 10th item in the stack. Landing it unlocks that item free: for example, a free Matcha Latte during its launch, or a free Mainstay cup plush keychain during a merch release. It only appears once per play, and the player keeps stacking for a high score after that. **One promo runs at a time:** the free pastry is the default, and a live drop replaces it for the length of the drop.
+- **New Drops.** Mainstay uses the game to launch new products, limited-time offers and merch. While a drop is running, it swings in as the 10th item in the stack. Landing it unlocks that item free: for example, a free Matcha Latte during its launch, or a free Mainstay cup plush keychain during a merch release, or the Mainstay Tic Tac Toe board (hearts vs. crosses) as the Valentine's merch drop. It only appears once per play, and the player keeps stacking for a high score after that. **One promo runs at a time:** the free pastry is the default, and a live drop replaces it for the length of the drop.
 - **Why drops matter for the business:**
     - *A built-in launch channel.* Every player sees the new item, with no ad spend.
     - *Trial.* A free first taste turns curious customers into buyers of the new item.
@@ -50,10 +50,10 @@ The prototype is a single-page web game (`index.html` plus `assets/`) published 
 8. **Pass notes.** "2 cups from passing Diego" appears when you are within three cups of someone, with their face; "You passed Diego! You're #7 on the board" follows. Mock regulars include Ana the stack master, Mochi's mom, Tin, Latte Larry and Diego F. Their scores are all under 10 cups, so real players climb past them quickly and top the board.
 9. **Height markers** every 10 cups (Morning rush, Lunch crowd, Afternoon pick-me-up, Closing time) show as soon as that level scrolls into view, before you reach it. The 20-cup flag reads "Free pastry here!" when the pastry promo is on.
 10. **Unlock moments last longer.** The "Free pastry unlocked!" and drop banners stay about five seconds, with a circular product pop, confetti, a flash and a fanfare. The next item waits a beat so the moment lands.
-11. **Pastries are almost cup-sized** so they have impact. Drop items (matcha, plushie) are cut out and shown on a canary card with a DROP tag.
+11. **Pastries are almost cup-sized** so they have impact. Drop items (matcha, plushie, Tic Tac Toe board) are cut out and shown on a canary card with a DROP tag.
 12. **Sound.** All sound is synthesised in the browser: drop and perfect chimes, spill, start and end jingles, bird chirps, a rain bed that fades in and out, thunder, gusts, and a prize celebration. Sound starts after the first tap, as browsers require.
 13. **One promo at a time (bug fix).** Earlier the free pastry stayed active during a matcha or plushie drop, so a player could earn both. Now a live drop replaces the pastry goal for the run.
-14. **Copy** is short and upbeat, and the homepage steps and the drop card no longer repeat each other. Steps: "Tap to drop. Stack them high." / "Land the Matcha Latte on your 10th stack to win it for free." / "Top the Monday leaderboard to claim a free coffee." Drop card: "New Drop Alert: Matcha Latte 🎉 Fresh on the menu. Get it for free when you land the 10th stack!" and "Limited edition Mainstay cup plush keychain 🎉 Stack your way to the 10th tier and win it on the house." "Timber! The tower tipped." "So close! Next order, next chance."
+14. **Copy** is short and upbeat, and the homepage steps and the drop card no longer repeat each other. Steps: "Tap to drop. Stack them high." / "Land the Matcha Latte on your 10th stack to win it for free." / "Top the Monday leaderboard to claim a free coffee." Drop card: "New Drop Alert: Matcha Latte 🎉 Fresh on the menu. Get it for free when you land the 10th stack!" and "Limited edition Mainstay cup plush keychain 🎉 Stack your way to the 10th tier and win it on the house." and "Valentine's Drop: Mainstay Tic Tac Toe board 💘 Hearts vs. crosses, made for two. Land it on your 10th stack and it's yours." "Timber! The tower tipped." "So close! Next order, next chance."
 
 ### Leaderboard and rewards
 
@@ -67,7 +67,7 @@ The prototype is a single-page web game (`index.html` plus `assets/`) published 
 
 ### Staff and admin
 
-19. **Admin page (mock).** Reached from the red "Staff only · demo tools" footer on the homepage or by adding `#admin` to the URL. A red header marks it staff only. It shows this week's numbers, the promo list (Free pastry as default, Matcha Latte, cup plush keychain, a draft), a new-drop form, difficulty sliders, reward settings, the promo window ("Runs for 6 weeks"), and leaderboard and code tools. Everything is clickable; nothing is saved or applied.
+19. **Admin page (mock).** Reached from the red "Staff only · demo tools" footer on the homepage or by adding `#admin` to the URL. A red header marks it staff only. It shows this week's numbers, the promo list (Free pastry as default, Matcha Latte, cup plush keychain, the Valentine's Tic Tac Toe board for Feb 2 – Feb 15, a draft), a new-drop form, difficulty sliders, reward settings, the promo window ("Runs for 6 weeks"), and leaderboard and code tools. Everything is clickable; nothing is saved or applied.
 20. **Demo tools** (promo switcher, admin link) live in that red footer so they read as staff-only and never look like part of the customer game.
 
 ### Technical
