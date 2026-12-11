@@ -67,7 +67,7 @@ The prototype is a single-page web game (`index.html` plus `assets/`) published 
 
 ### Staff and admin
 
-19. **Admin page (mock).** Reached from the red "Staff only · demo tools" footer on the homepage or by adding `#admin` to the URL. A red header marks it staff only. It shows this week's numbers, the promo list (Free pastry as default, Matcha Latte, cup plush keychain, the Valentine's Tic Tac Toe board for Feb 2 – Feb 15, a draft), a new-drop form, difficulty sliders, reward settings, the promo window ("Runs for 6 weeks"), and leaderboard and code tools. Everything is clickable; nothing is saved or applied.
+19. **Admin page (mock).** Reached from the red "Staff only · demo tools" footer on the homepage or by adding `#admin` to the URL. A red header marks it staff only. It shows this week's numbers, the promo list (Free pastry as default, Matcha Latte, cup plush keychain, the Valentine's Tic Tac Toe board for all of February (Feb 1 – Feb 28), a draft), a new-drop form, difficulty sliders, reward settings, the promo window ("Runs for 6 weeks"), and leaderboard and code tools. Everything is clickable; nothing is saved or applied.
 20. **Demo tools** (promo switcher, admin link) live in that red footer so they read as staff-only and never look like part of the customer game.
 
 ### Technical
